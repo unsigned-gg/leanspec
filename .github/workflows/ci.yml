@@ -10,6 +10,9 @@ jobs:
   node:
     runs-on: {group: ent-cygnus, labels: [cygnus]}  # hardened Kata ARC fleet
     container: harbor.unsigned.gg/platform/ci-rust-runner:v0.1.14@sha256:d73d3748c0f22e7386109d12b01ccdf7282b0f529aab2c629b4e5ed558d42bc1
+    env:
+      RUSTUP_HOME: /usr/local/rustup
+      CARGO_HOME: /usr/local/cargo
     
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +65,9 @@ jobs:
     needs: node  # Ensure UI is built first
     runs-on: {group: ent-cygnus, labels: [cygnus]}  # hardened Kata ARC fleet
     container: harbor.unsigned.gg/platform/ci-rust-runner:v0.1.14@sha256:d73d3748c0f22e7386109d12b01ccdf7282b0f529aab2c629b4e5ed558d42bc1
+    env:
+      RUSTUP_HOME: /usr/local/rustup
+      CARGO_HOME: /usr/local/cargo
     
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +78,7 @@ jobs:
       - name: Cache cargo registry
         uses: actions/cache@v4
         with:
-          path: ~/.cargo/registry
+          path: /usr/local/cargo/registry
           key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-registry-
@@ -80,7 +86,7 @@ jobs:
       - name: Cache cargo index
         uses: actions/cache@v4
         with:
-          path: ~/.cargo/git
+          path: /usr/local/cargo/git
           key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-index-
@@ -136,6 +142,9 @@ jobs:
     name: specs/ freeze guard
     runs-on: {group: ent-cygnus, labels: [cygnus]}  # hardened Kata ARC fleet
     container: harbor.unsigned.gg/platform/ci-rust-runner:v0.1.14@sha256:d73d3748c0f22e7386109d12b01ccdf7282b0f529aab2c629b4e5ed558d42bc1
+    env:
+      RUSTUP_HOME: /usr/local/rustup
+      CARGO_HOME: /usr/local/cargo
     steps:
       - uses: actions/checkout@v4
         with:
